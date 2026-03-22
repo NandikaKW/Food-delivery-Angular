@@ -1,0 +1,26 @@
+<div class="my-orders">
+    <h2>my orders</h2>
+    
+    @if (data.length === 0) {
+    <div class="empty-orders">
+        <i class="fas fa-box-open"></i>
+        <p>no orders yet</p>
+        <p class="empty-subtext">start shopping to place your first order</p>
+        <button class="shop-now-btn" (click)="navigateToHome()">shop now</button>
+    </div>
+    } @else {
+    <div class="container">
+        @for (order of data; track order._id) {
+        <div class="my-orders-order">
+            <img src="assets/parcel_icon.png" alt="Parcel" />
+            <p>{{ getOrderItemsSummary(order) }}</p>
+            <p>${{ order.amount }}.00</p>
+            <p><span>&#x25cf;</span> {{ order.status }}</p>
+            <button (click)="fetchOrders()">
+                <i class="fas fa-truck"></i> track order
+            </button>
+        </div>
+        }
+    </div>
+    }
+</div>

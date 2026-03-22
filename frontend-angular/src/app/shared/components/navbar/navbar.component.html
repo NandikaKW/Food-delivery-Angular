@@ -1,0 +1,39 @@
+<div class="navbar">
+  <a routerLink="/" class="logo-text">tomato</a>
+
+  <ul class="navbar-menu">
+    <a routerLink="/" (click)="setMenu('home')" [class.active]="activeMenu === 'home'">home</a>
+    <a (click)="scrollToSection('explore-menu', 'menu')" [class.active]="activeMenu === 'menu'">menu</a>
+    <a (click)="scrollToSection('app-download', 'mobile-app')" [class.active]="activeMenu === 'mobile-app'">mobile app</a>
+    <a (click)="scrollToSection('footer', 'contact-us')" [class.active]="activeMenu === 'contact-us'">contact</a>
+  </ul>
+
+  <div class="navbar-right">
+    <img src="assets/search_icon.png" alt="Search" />
+    <div class="navbar-search-icon">
+      <a routerLink="/cart"><img src="assets/basket_icon.png" alt="Cart" /></a>
+      <div [class]="cartService.totalCartAmount() === 0 ? '' : 'dot'"></div>
+    </div>
+
+    @if (!cartService.token()) {
+    <button (click)="onSignIn()">sign in</button>
+    } @else {
+    <div class="navbar-profile">
+      <div class="profile-icon">
+        <i class="fas fa-user"></i>
+      </div>
+      <ul class="nav-profile-dropdown">
+        <li (click)="navigateToOrders()">
+          <i class="fas fa-box"></i>
+          <span>orders</span>
+        </li>
+        <hr />
+        <li (click)="logout()">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>logout</span>
+        </li>
+      </ul>
+    </div>
+    }
+  </div>
+</div>

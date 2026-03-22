@@ -1,0 +1,37 @@
+<div class="food-display" id="food-display">
+    <h2>top dishes near you</h2>
+    
+    <div class="food-display-list">
+        @if (cartService.foodList().length === 0) {
+        <!-- Empty State - Now Visible -->
+        <div class="empty-state">
+            <i class="fas fa-utensils"></i>
+            <p>no dishes available</p>
+            <p class="empty-subtext">check back later for delicious meals</p>
+        </div>
+        } @else {
+            @for (item of cartService.foodList(); track item._id) {
+                @if (category === 'All' || category === item.category) {
+                <app-food-item 
+                    [id]="item._id" 
+                    [name]="item.name" 
+                    [description]="item.description" 
+                    [price]="item.price"
+                    [image]="item.image">
+                </app-food-item>
+                }
+            }
+            
+            <!-- Show message when no items match category -->
+            @if (cartService.foodList().length > 0) {
+                @if (!hasItemsInCategory()) {
+                <div class="empty-state">
+                    <i class="fas fa-search"></i>
+                    <p>no items in this category</p>
+                    <p class="empty-subtext">try selecting a different category</p>
+                </div>
+                }
+            }
+        }
+    </div>
+</div>

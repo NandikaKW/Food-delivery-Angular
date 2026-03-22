@@ -1,0 +1,29 @@
+<div class="food-item">
+    <div class="food-item-img-container">
+        <img [src]="cartService.getUrl() + '/images/' + image" alt="{{ name }}" class="food-item-image" />
+
+        @if (!cartService.cartItems()[id]) {
+        <button class="add-btn" (click)="addToCart()">
+            <i class="fas fa-plus"></i>
+        </button>
+        } @else {
+        <div class="food-item-counter">
+            <button class="counter-btn remove" (click)="removeFromCart()">
+                <i class="fas fa-minus"></i>
+            </button>
+            <p>{{ cartService.cartItems()[id] }}</p>
+            <button class="counter-btn add" (click)="addToCart()">
+                <i class="fas fa-plus"></i>
+            </button>
+        </div>
+        }
+    </div>
+    <div class="food-item-info">
+        <div class="food-item-name-rating">
+            <p>{{ name }}</p>
+            <img src="assets/rating_starts.png" alt="Rating" />
+        </div>
+        <p class="food-item-desc">{{ description }}</p>
+        <p class="food-item-price">${{ price }}</p>
+    </div>
+</div>

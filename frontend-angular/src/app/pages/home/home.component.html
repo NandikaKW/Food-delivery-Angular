@@ -1,0 +1,78 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <i class="fas fa-utensils"></i>
+        <span>food delivery · fresh & fast</span>
+      </div>
+      
+      <h1 class="hero-title">Order your <span>favourite food</span> here</h1>
+      
+      <p class="hero-description">
+        Choose from diverse menu featuring a delectable array of dishes crafted 
+        with the finest ingredients and culinary expertise.
+      </p>
+      
+      <div class="hero-actions">
+        <button class="view-menu-btn" (click)="viewMenu()">
+          <i class="fas fa-utensils"></i> view menu
+        </button>
+      </div>
+      
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">500+</span>
+          <span class="stat-label">dishes</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">30min</span>
+          <span class="stat-label">delivery</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">4.8★</span>
+          <span class="stat-label">ratings</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Explore Menu Component -->
+  <app-explore-menu 
+    [category]="category" 
+    (categoryChange)="onCategoryChange($event)">
+  </app-explore-menu>
+
+  <!-- Food Display Component -->
+  <app-food-display [category]="category"></app-food-display>
+
+  <!-- Features Section with Font Awesome Icons -->
+  <div class="features-section">
+    <div class="feature-card">
+      <div class="feature-icon">
+        <i class="fas fa-clock"></i>
+      </div>
+      <h3>fast delivery</h3>
+      <p>Lightning-fast delivery right to your doorstep within 30 minutes</p>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-icon">
+        <i class="fas fa-leaf"></i>
+      </div>
+      <h3>fresh ingredients</h3>
+      <p>We use only the freshest ingredients prepared daily by our chefs</p>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-icon">
+        <i class="fas fa-star"></i>
+      </div>
+      <h3>top rated</h3>
+      <p>Thousands of happy customers rate us 4.8 stars and above</p>
+    </div>
+  </div>
+
+  <!-- App Download Component -->
+  <app-app-download></app-app-download>
+</div>

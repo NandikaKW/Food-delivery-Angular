@@ -1,0 +1,77 @@
+<div class="login-popup">
+    <div class="login-popup-container">
+        <div class="login-popup-header">
+            <h2>{{ currState === 'Login' ? 'welcome back' : 'create account' }}</h2>
+            <p>{{ currState === 'Login' ? 'sign in to continue' : 'join us today' }}</p>
+            <button class="close-btn" (click)="onClose()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="login-popup-tabs">
+            <button class="tab-btn" [class.active]="currState === 'Login'" (click)="setCurrState('Login')">
+                sign in
+            </button>
+            <button class="tab-btn" [class.active]="currState === 'Sign Up'" (click)="setCurrState('Sign Up')">
+                sign up
+            </button>
+        </div>
+
+        <div class="login-popup-form">
+            @if (currState === 'Sign Up') {
+            <div class="form-group">
+                <label for="name">full name</label>
+                <input 
+                    type="text" 
+                    id="name" 
+                    [(ngModel)]="data.name" 
+                    placeholder="john doe"
+                    required>
+            </div>
+            }
+
+            <div class="form-group">
+                <label for="email">email</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    [(ngModel)]="data.email" 
+                    placeholder="hello@example.com"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">password</label>
+                <input 
+                    type="password"
+                    id="password" 
+                    [(ngModel)]="data.password" 
+                    placeholder="••••••••"
+                    required>
+            </div>
+
+            @if (currState === 'Login') {
+            <div class="form-options">
+                <label class="remember-me">
+                    <input type="checkbox" checked>
+                    <span>remember me</span>
+                </label>
+                <a href="#" class="forgot-link">forgot password?</a>
+            </div>
+            }
+
+            <button class="submit-btn" (click)="onSubmit()">
+                {{ currState === 'Login' ? 'sign in' : 'create account' }}
+            </button>
+        </div>
+
+        <div class="login-popup-footer">
+            <p>
+                {{ currState === 'Login' ? "don't have an account?" : "already have an account?" }}
+                <button class="switch-btn" (click)="setCurrState(currState === 'Login' ? 'Sign Up' : 'Login')">
+                    {{ currState === 'Login' ? 'sign up' : 'sign in' }}
+                </button>
+            </p>
+        </div>
+    </div>
+</div>

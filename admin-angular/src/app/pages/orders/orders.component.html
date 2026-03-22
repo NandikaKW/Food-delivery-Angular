@@ -1,0 +1,90 @@
+<div class="order">
+    <h3>manage orders</h3>
+    
+    @if (orders.length === 0) {
+    <div class="empty-state">
+        <i class="fas fa-box-open"></i>
+        <p>no orders found</p>
+        <p class="empty-subtext">orders will appear here when customers place them</p>
+    </div>
+    } @else {
+    <div class="order-list">
+        @for (order of orders; track order._id) {
+        <div class="order-card">
+            <!-- Left Section with Image -->
+            <div class="order-image">
+                <img src="assets/parcel_icon.png" alt="Parcel" />
+            </div>
+
+            <!-- Middle Section - Order Details -->
+            <div class="order-details">
+                <div class="order-header">
+                    <span class="order-id">#{{ order._id.slice(-8) }}</span>
+                    <span class="order-status" [class]="getStatusClass(order.status)">
+                        {{ order.status }}
+                    </span>
+                </div>
+
+                <div class="order-info">
+                    <p class="order-items">{{ getOrderItemsSummary(order) }}</p>
+                    <p class="order-customer">{{ order.address.firstName }} {{ order.address.lastName }}</p>
+                    <p class="order-address">{{ order.address.street }}, {{ order.address.city }}</p>
+                    <p class="order-phone">{{ order.address.phone }}</p>
+                </div>
+            </div>
+
+            <!-- Right Section - Amount and Dropdown -->
+            <div class="order-actions">
+                <div class="order-amount">
+                    <span class="amount-label">total</span>
+                    <span class="amount-value">${{ order.amount }}</span>
+                </div>
+
+                <!-- Custom Dropdown (Styled like navbar) -->
+                <div class="dropdown-container">
+                    <button class="dropdown-trigger" (click)="toggleDropdown(order._id)">
+                        <span>update status</span>
+                        <i class="fas fa-chevron-down" [class.rotated]="activeDropdown === order._id"></i>
+                    </button>
+                    
+                    @if (activeDropdown === order._id) {
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item" 
+                             [class.active]="order.status === 'Food Processing'"
+                             (click)="updateOrderStatus(order._id, 'Food Processing'); $event.stopPropagation()">
+                            food processing
+                            @if (order.status === 'Food Processing') {
+                                <i class="fas fa-check"></i>
+                            }
+                        </div>
+                        <div class="dropdown-item" 
+                             [class.active]="order.status === 'Out for Delivery'"
+                             (click)="updateOrderStatus(order._id, 'Out for Delivery'); $event.stopPropagation()">
+                            out for delivery
+                            @if (order.status === 'Out for Delivery') {
+                                <i class="fas fa-check"></i>
+                            }
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item" 
+                             [class.active]="order.status === 'Delivered'"
+                             (click)="updateOrderStatus(order._id, 'Delivered'); $event.stopPropagation()">
+                            delivered
+                            @if (order.status === 'Delivered') {
+                                <i class="fas fa-check"></i>
+                            }
+                        </div>
+                    </div>
+                    }
+                </div>
+
+                <!-- Items Count Badge -->
+                <div class="items-badge">
+                    {{ order.items.length }} item{{ order.items.length !== 1 ? 's' : '' }}
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+    }
+</div>

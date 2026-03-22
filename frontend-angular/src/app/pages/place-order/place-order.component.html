@@ -1,0 +1,94 @@
+<form (submit)="placeOrder($event)" class="place-order">
+    <div class="place-order-left">
+        <p class="title">delivery information</p>
+        
+        <div class="multi-fields">
+            <input 
+                required 
+                name="firstName" 
+                [(ngModel)]="data.firstName" 
+                type="text" 
+                placeholder="first name" />
+            <input 
+                required 
+                name="lastName" 
+                [(ngModel)]="data.lastName" 
+                type="text" 
+                placeholder="last name" />
+        </div>
+
+        <input 
+            required 
+            name="email" 
+            [(ngModel)]="data.email" 
+            type="email" 
+            placeholder="email address" />
+        
+        <input 
+            required 
+            name="street" 
+            [(ngModel)]="data.street" 
+            type="text" 
+            placeholder="street address" />
+
+        <div class="multi-fields">
+            <input 
+                required 
+                name="city" 
+                [(ngModel)]="data.city" 
+                type="text" 
+                placeholder="city" />
+            <input 
+                required 
+                name="state" 
+                [(ngModel)]="data.state" 
+                type="text" 
+                placeholder="state" />
+        </div>
+
+        <div class="multi-fields">
+            <input 
+                required 
+                name="zipcode" 
+                [(ngModel)]="data.zipcode" 
+                type="text" 
+                placeholder="zip code" />
+            <input 
+                required 
+                name="country" 
+                [(ngModel)]="data.country" 
+                type="text" 
+                placeholder="country" />
+        </div>
+
+        <input 
+            required 
+            name="phone" 
+            [(ngModel)]="data.phone" 
+            type="tel" 
+            placeholder="phone number" />
+    </div>
+
+    <div class="place-order-right">
+        <div class="cart-total">
+            <h2>order summary</h2>
+            <div>
+                <div class="cart-total-details">
+                    <p>subtotal</p>
+                    <p>${{ cartService.totalCartAmount().toFixed(2) }}</p>
+                </div>
+                <hr />
+                <div class="cart-total-details">
+                    <p>delivery fee</p>
+                    <p>${{ cartService.totalCartAmount() === 0 ? '0.00' : '2.00' }}</p>
+                </div>
+                <hr />
+                <div class="cart-total-details">
+                    <b>total</b>
+                    <b>${{ (cartService.totalCartAmount() === 0 ? 0 : cartService.totalCartAmount() + 2).toFixed(2) }}</b>
+                </div>
+            </div>
+            <button type="submit">proceed to payment</button>
+        </div>
+    </div>
+</form>

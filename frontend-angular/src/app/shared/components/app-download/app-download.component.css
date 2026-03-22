@@ -1,0 +1,37 @@
+.app-download {
+  margin: 4rem 0 3rem;
+  text-align: center;
+  background: #f5faf5;
+  padding: 3rem 2rem;
+  border-radius: 2rem;
+  border: 1px solid #e0f0e0;
+}
+
+.app-download p {
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: #2c5e2c;
+  margin-bottom: 2rem;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.app-download-platforms {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.app-download-platforms img {
+  width: 140px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  opacity: 0.9;
+  border-radius: 8px;
+}
+
+.app-download-platforms img:hover {
+  transform: translateY(-3px);
+  opacity: 1;
+}

@@ -1,0 +1,41 @@
+<div class="add">
+    <form class="flex-col" (ngSubmit)="onSubmit()">
+        <div class="add-img-upload flex-col">
+            <p>Upload Image</p>
+            <label for="image">
+                <img [src]="imagePreview || 'assets/upload_area.png'" alt="Upload" />
+            </label>
+            <input (change)="onImageChange($event)" type="file" id="image" hidden required />
+        </div>
+        <div class="add-product-name flex-col">
+            <p>Product Name</p>
+            <input [(ngModel)]="data.name" type="text" name="name" placeholder="Type here" />
+        </div>
+        <div class="add-product-description flex-col">
+            <p>Product description</p>
+            <textarea [(ngModel)]="data.description" name="description" rows="6" placeholder="Write content here"
+                required></textarea>
+        </div>
+
+        <div class="add-category-price">
+            <div class="add-category flex-col">
+                <p>Product category</p>
+                <select [(ngModel)]="data.category" name="category">
+                    <option value="Salad">Salad</option>
+                    <option value="Rolls">Rolls</option>
+                    <option value="Deserts">Deserts</option>
+                    <option value="Sandwich">Sandwich</option>
+                    <option value="Cake">Cake</option>
+                    <option value="Pure Veg">Pure Veg</option>
+                    <option value="Pasta">Pasta</option>
+                    <option value="Noodles">Noodles</option>
+                </select>
+            </div>
+            <div class="add-price flex-col">
+                <p>Product price</p>
+                <input [(ngModel)]="data.price" type="Number" name="price" placeholder="$20" />
+            </div>
+        </div>
+        <button type="submit" class="add-btn">ADD</button>
+    </form>
+</div>

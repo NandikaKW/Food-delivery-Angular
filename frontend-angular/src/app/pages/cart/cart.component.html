@@ -1,0 +1,72 @@
+<div class="cart">
+    @if (cartService.totalCartAmount() === 0) {
+    <div class="empty-cart">
+        <i class="fas fa-shopping-basket"></i>
+        <p>your cart is empty</p>
+        <p class="empty-subtext">add some delicious items to get started</p>
+        <button class="shop-now-btn" (click)="navigateToHome()">shop now</button>
+    </div>
+    } @else {
+    <div class="cart-items">
+        <div class="cart-items-title">
+            <p>item</p>
+            <p>name</p>
+            <p>price</p>
+            <p>qty</p>
+            <p>total</p>
+            <p></p>
+        </div>
+        
+        @for (item of cartService.foodList(); track item._id) {
+        @if (cartService.cartItems()[item._id] > 0) {
+        <div>
+            <div class="cart-items-title cart-items-item">
+                <img [src]="cartService.getUrl() + '/images/' + item.image" alt="{{ item.name }}" />
+                <p>{{ item.name }}</p>
+                <p>${{ item.price.toFixed(2) }}</p>
+                <p>{{ cartService.cartItems()[item._id] }}</p>
+                <p>${{ (item.price * cartService.cartItems()[item._id]).toFixed(2) }}</p>
+                <div class="cross" (click)="removeFromCart(item._id)">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <hr />
+        </div>
+        }
+        }
+    </div>
+
+    <div class="cart-bottom">
+        <div class="cart-total">
+            <h2>cart total</h2>
+            <div>
+                <div class="cart-total-details">
+                    <p>subtotal</p>
+                    <p>${{ cartService.totalCartAmount().toFixed(2) }}</p>
+                </div>
+                <hr />
+                <div class="cart-total-details">
+                    <p>delivery fee</p>
+                    <p>${{ cartService.totalCartAmount() === 0 ? '0.00' : '2.00' }}</p>
+                </div>
+                <hr />
+                <div class="cart-total-details">
+                    <b>total</b>
+                    <b>${{ (cartService.totalCartAmount() === 0 ? 0 : cartService.totalCartAmount() + 2).toFixed(2) }}</b>
+                </div>
+            </div>
+            <button (click)="checkout()">proceed to checkout</button>
+        </div>
+
+        <div class="cart-promocode">
+            <div>
+                <p>have a promo code?</p>
+                <div class="cart-promocode-input">
+                    <input type="text" placeholder="enter code" />
+                    <button>apply</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+</div>

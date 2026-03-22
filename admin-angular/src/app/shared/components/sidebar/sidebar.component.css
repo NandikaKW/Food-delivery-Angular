@@ -1,0 +1,129 @@
+.sidebar {
+  width: 250px;
+  min-height: calc(100vh - 80px);
+  background: white;
+  border-right: 1px solid #edf2ed;
+  padding: 2rem 1rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  position: sticky;
+  top: 80px;
+  left: 0;
+}
+
+.sidebar-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sidebar-option {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 12px;
+  color: #6b7f6b;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar-option::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: #96c181;
+  transform: scaleY(0);
+  transition: transform 0.2s ease;
+}
+
+.sidebar-option:hover {
+  background: #f5faf5;
+  color: #2c5e2c;
+}
+
+.sidebar-option:hover::before {
+  transform: scaleY(1);
+}
+
+.sidebar-option.active {
+  background: #e8f3e8;
+  color: #2c5e2c;
+  font-weight: 500;
+}
+
+.sidebar-option.active::before {
+  transform: scaleY(1);
+}
+
+.sidebar-option img {
+  width: 22px;
+  height: 22px;
+  opacity: 0.7;
+  transition: all 0.2s ease;
+}
+
+.sidebar-option:hover img,
+.sidebar-option.active img {
+  opacity: 1;
+  filter: brightness(0.8) sepia(1) hue-rotate(70deg) saturate(3);
+}
+
+.sidebar-option p {
+  margin: 0;
+  font-size: 0.95rem;
+  text-transform: lowercase;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    position: static;
+    border-right: none;
+    border-bottom: 1px solid #edf2ed;
+    padding: 1rem;
+  }
+
+  .sidebar-options {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .sidebar-option {
+    flex: 1;
+    min-width: 100px;
+    justify-content: center;
+  }
+
+  .sidebar-option::before {
+    width: 100%;
+    height: 3px;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    transform: scaleX(0);
+  }
+
+  .sidebar-option:hover::before,
+  .sidebar-option.active::before {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar-option {
+    min-width: 80px;
+    padding: 0.6rem 0.8rem;
+  }
+
+  .sidebar-option p {
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,11 @@
+@if (showLogin) {
+<app-login-popup (closePopup)="toggleLoginPopup()"></app-login-popup>
+}
+<app-toast></app-toast>
+<app-spinner></app-spinner>
+
+<div class="app">
+    <app-navbar (showLoginPopup)="toggleLoginPopup()"></app-navbar>
+    <router-outlet></router-outlet>
+</div>
+<app-footer></app-footer>

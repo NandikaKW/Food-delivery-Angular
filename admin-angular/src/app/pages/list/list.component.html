@@ -1,0 +1,21 @@
+<div class="list add flex-col">
+    <p>All Foods list</p>
+    <div class="list-table">
+        <div class="list-table-format title">
+            <b>Image</b>
+            <b>Name</b>
+            <b>Category</b>
+            <b>Price</b>
+            <b>Action</b>
+        </div>
+        @for (item of list; track item._id) {
+        <div class="list-table-format">
+            <img [src]="getImageUrl(item.image)" [alt]="item.name" (error)="onImageError($event)" />
+            <p>{{ item.name }}</p>
+            <p>{{ item.category }}</p>
+            <p>${{ item.price }}</p>
+            <p class="cursor" (click)="removeFood(item._id)">X</p>
+        </div>
+        }
+    </div>
+</div>
