@@ -1,15 +1,132 @@
-# food_delivery
+# 🍔 Food Delivery Web App (React + Angular)
 
-I Create Full Stack Food Delivery Website In React JS, MongoDB, Express, Node JS & Stripe
-complete food ordering website / app using React JS, MongoDB, Express, Node JS and Stripe payment gateway. In this Full Stack Food delivery app project we will create the Frontend website, Admin Panel and Backend server. 
-We will create the user authentication system so that anyone can create an account and login this food order website.
-We will create the shopping cart functionality so that user can add food items in their cart and order food from this app. We will also integrate the Stripe payment gateway to place the order and with online payment. Then we will create the order status update features also.
- 
-![1722576618822](https://github.com/user-attachments/assets/3b0f10b7-dcca-4afd-acaa-61d1cc842406)
-![1722576618532](https://github.com/user-attachments/assets/a1fd233a-20e5-413c-a26a-5b3c553f6570)
-![1722576615830](https://github.com/user-attachments/assets/62979ae3-2876-444c-8982-58e81e682b37)
-![1722576622132](https://github.com/user-attachments/assets/1e013722-1b11-4f66-b53a-9f5ef7325943)
-![1722576622077](https://github.com/user-attachments/assets/86865f6f-6bdf-4581-8089-23e3c03af013)
-![1722576621290](https://github.com/user-attachments/assets/021a5175-87bf-460f-aae7-8198e6d7e890)
-![1722576621147](https://github.com/user-attachments/assets/c5751cf1-5575-40d8-8051-206bfd274ac6)
-![1722576620360](https://github.com/user-attachments/assets/2ecb23dd-9e7b-4924-b78d-072787980cf2)
+A modern **Full Stack Food Delivery Application** built using **React JS / Angular, Node.js, Express, MongoDB, and Stripe**.
+This project includes a complete **frontend, backend, admin panel, and online payment system**.
+
+---
+
+## 🚀 Features
+
+✨ User Authentication (Register & Login)
+🛒 Shopping Cart Functionality
+🍕 Browse & Order Food Items
+💳 Secure Online Payments (Stripe Integration)
+📦 Order Management & Status Updates
+🛠️ Admin Panel for Managing Orders & Items
+
+---
+### 🏠 Home Page
+
+![Home](https://github.com/NandikaKW/Food-delivery-Angular/blob/5fb391e565431a3cb1a0943d918b9ae6bb52ee1c/img-01.png)
+
+### 🍽️ Food List
+
+![Food List](https://github.com/NandikaKW/Food-delivery-Angular/blob/5fb391e565431a3cb1a0943d918b9ae6bb52ee1c/img-06.png)
+
+### 📋 Menu
+
+![Menu](https://github.com/NandikaKW/Food-delivery-Angular/blob/5fb391e565431a3cb1a0943d918b9ae6bb52ee1c/img-08.png)
+
+### 🛒 Cart
+
+![Cart](https://github.com/NandikaKW/Food-delivery-Angular/blob/5fb391e565431a3cb1a0943d918b9ae6bb52ee1c/img-03.png)
+
+### 💳 Card Section
+
+![Card Section](https://github.com/NandikaKW/Food-delivery-Angular/blob/5fb391e565431a3cb1a0943d918b9ae6bb52ee1c/img-09.png)
+
+### 💰 Checkout
+
+![Checkout](https://github.com/NandikaKW/Food-delivery-Angular/blob/5fb391e565431a3cb1a0943d918b9ae6bb52ee1c/img-12.png)
+
+### 📦 Orders
+
+![Orders](https://github.com/NandikaKW/Food-delivery-Angular/blob/5fb391e565431a3cb1a0943d918b9ae6bb52ee1c/img-02.png)
+
+---
+
+## 🛠️ Tech Stack
+
+**Frontend:**
+
+* React JS / Angular
+* HTML, CSS, JavaScript
+
+**Backend:**
+
+* Node.js
+* Express.js
+
+**Database:**
+
+* MongoDB
+
+**Payment Integration:**
+
+* Stripe
+
+---
+
+## ⚙️ Installation & Setup
+
+1️⃣ Clone the repository
+
+```bash
+git clone https://github.com/NandikaKW/Food-delivery-Angular.git
+```
+
+2️⃣ Navigate to project folder
+
+```bash
+cd Food-delivery-Angular
+```
+
+3️⃣ Install dependencies
+
+```bash
+npm install
+```
+
+4️⃣ Run the backend server
+
+```bash
+npm start
+```
+
+5️⃣ Run frontend (React / Angular separately if needed)
+
+---
+
+## 🔐 Environment Variables
+
+Create a `.env` file and add:
+
+```env
+MONGO_URI=your_mongodb_connection
+JWT_SECRET=your_secret_key
+STRIPE_SECRET_KEY=your_stripe_key
+```
+
+---
+
+## 📌 Project Highlights
+
+✔ Full-stack architecture
+✔ Secure authentication system
+✔ Real-world payment integration
+✔ Clean UI/UX design
+✔ Scalable backend structure
+
+---
+
+## 📧 Contact
+
+If you have any questions or suggestions, feel free to reach out!
+
+---
+
+## ⭐ Support
+
+If you like this project, give it a ⭐ on GitHub!
+
+
