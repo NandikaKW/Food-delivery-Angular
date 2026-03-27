@@ -1,103 +1,107 @@
-# 🍔 Food Delivery Web App (React + Angular)
+# Food Delivery Web App (React + Angular)
 
 A modern **Full Stack Food Delivery Application** built using **React JS / Angular, Node.js, Express, MongoDB, and Stripe**.
 This project includes a complete **frontend, backend, admin panel, and online payment system**.
 
 ---
 
-## 🚀 Features
+## Features
 
-✨ User Authentication (Register & Login)
-🛒 Shopping Cart Functionality
-🍕 Browse & Order Food Items
-💳 Secure Online Payments (Stripe Integration)
-📦 Order Management & Status Updates
-🛠️ Admin Panel for Managing Orders & Items
+* User Authentication (Register & Login)
+* Shopping Cart Functionality
+* Browse & Order Food Items
+* Secure Online Payments (Stripe Integration)
+* Order Management & Status Updates
+* Admin Panel for Managing Orders & Items
 
 ---
-### 🏠 Home Page
+
+## Screenshots
+
+### Home Page
 
 ![Home](https://github.com/NandikaKW/Food-delivery-Angular/blob/5fb391e565431a3cb1a0943d918b9ae6bb52ee1c/img-01.png)
 
-### 🍽️ Food List
+### Food List
 
 ![Food List](https://github.com/NandikaKW/Food-delivery-Angular/blob/5fb391e565431a3cb1a0943d918b9ae6bb52ee1c/img-06.png)
 
-### 📋 Menu
+### Menu
 
 ![Menu](https://github.com/NandikaKW/Food-delivery-Angular/blob/5fb391e565431a3cb1a0943d918b9ae6bb52ee1c/img-08.png)
 
-### 🛒 Cart
+### Cart
 
 ![Cart](https://github.com/NandikaKW/Food-delivery-Angular/blob/5fb391e565431a3cb1a0943d918b9ae6bb52ee1c/img-03.png)
 
-### 💳 Card Section
+### Business Info Cards
 
-![Card Section](https://github.com/NandikaKW/Food-delivery-Angular/blob/5fb391e565431a3cb1a0943d918b9ae6bb52ee1c/img-09.png)
+![Business Info Cards](https://github.com/NandikaKW/Food-delivery-Angular/blob/5fb391e565431a3cb1a0943d918b9ae6bb52ee1c/img-09.png)
 
-### 💰 Checkout
+### Checkout
 
 ![Checkout](https://github.com/NandikaKW/Food-delivery-Angular/blob/5fb391e565431a3cb1a0943d918b9ae6bb52ee1c/img-12.png)
 
-### 📦 Orders
+### Orders
 
 ![Orders](https://github.com/NandikaKW/Food-delivery-Angular/blob/5fb391e565431a3cb1a0943d918b9ae6bb52ee1c/img-02.png)
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-**Frontend:**
+**Frontend**
 
-* React JS / Angular
+* React JS
+* Angular
 * HTML, CSS, JavaScript
 
-**Backend:**
+**Backend**
 
 * Node.js
 * Express.js
 
-**Database:**
+**Database**
 
 * MongoDB
 
-**Payment Integration:**
+**Payment Integration**
 
 * Stripe
 
 ---
 
-## ⚙️ Installation & Setup
+## Installation & Setup
 
-1️⃣ Clone the repository
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/NandikaKW/Food-delivery-Angular.git
 ```
 
-2️⃣ Navigate to project folder
+**2. Navigate to project folder**
 
 ```bash
 cd Food-delivery-Angular
 ```
 
-3️⃣ Install dependencies
+**3. Install dependencies**
 
 ```bash
 npm install
 ```
 
-4️⃣ Run the backend server
+**4. Run the backend server**
 
 ```bash
 npm start
 ```
 
-5️⃣ Run frontend (React / Angular separately if needed)
+**5. Run frontend (React / Angular separately if needed)**
 
 ---
 
-## 🔐 Environment Variables
+## Environment Variables
 
 Create a `.env` file and add:
 
@@ -109,24 +113,24 @@ STRIPE_SECRET_KEY=your_stripe_key
 
 ---
 
-## 📌 Project Highlights
+## Project Highlights
 
-✔ Full-stack architecture
-✔ Secure authentication system
-✔ Real-world payment integration
-✔ Clean UI/UX design
-✔ Scalable backend structure
-
----
-
-## 📧 Contact
-
-If you have any questions or suggestions, feel free to reach out!
+* Full-stack architecture
+* Secure authentication system
+* Real-world payment integration
+* Clean UI/UX design
+* Scalable backend structure
 
 ---
 
-## ⭐ Support
+📞 Contact
 
-If you like this project, give it a ⭐ on GitHub!
+If you have any questions or suggestions, feel free to reach out.
+
+---
+
+⭐ Support
+
+If you like this project, give it a star on GitHub.
 
 
